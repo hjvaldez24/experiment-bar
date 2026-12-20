@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, ScrollView, StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { router } from "expo-router";
 import {
   AudioPlayerDock,
   type AudioTabKey,
@@ -62,13 +63,27 @@ export default function Index() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.eyebrow}>audioPlayer pop-up test</Text>
+        <Text style={styles.eyebrow}>my-first-app sandbox</Text>
         <Text style={styles.heading}>Pick an album to pop up the dock</Text>
         <Text style={styles.subtext}>
           Tap any album below to slide the dark mini-player up into the
-          navigation dock. Tap a different album to replay the swap, or clear it
-          to collapse back down.
+          navigation dock, or jump into the text-marking reader experiment.
         </Text>
+
+        <View style={styles.sandboxRow}>
+          <Pressable
+            style={styles.readerBtn}
+            onPress={() => router.push("/reader")}
+          >
+            <Text style={styles.readerBtnText}>Open Marking Reader</Text>
+          </Pressable>
+          <Pressable
+            style={styles.secondaryBtn}
+            onPress={() => router.push("/hold-test")}
+          >
+            <Text style={styles.secondaryBtnText}>Hold Test</Text>
+          </Pressable>
+        </View>
 
         <View style={styles.actionsRow}>
           <Pressable
@@ -160,6 +175,40 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     color: "#4B5563",
+  },
+  sandboxRow: {
+    flexDirection: "row",
+    gap: 10,
+    marginTop: 2,
+  },
+  readerBtn: {
+    flex: 1,
+    backgroundColor: "#FF5500",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  readerBtnText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "700",
+  },
+  secondaryBtn: {
+    backgroundColor: "#FFFFFF",
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#D1D5DB",
+  },
+  secondaryBtnText: {
+    color: "#141210",
+    fontSize: 14,
+    fontWeight: "600",
   },
   actionsRow: {
     flexDirection: "row",
